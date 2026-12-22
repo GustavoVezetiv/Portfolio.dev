@@ -104,6 +104,8 @@
 
     <!-- Fundo animado leve com mesh gradient -->
     <div class="animated-bg"></div>
+    <canvas id="particulas" aria-hidden="true"></canvas>
+    <script defer src="js/particulas.js"></script>
 
     <main class="w-full h-full relative z-10">
 
@@ -637,7 +639,6 @@
 
         let currentOpenApp = null;
 
-        // ===== DOSSIÊ / RECOMENDAÇÕES (REMOVIDO) =====
 
         // ===== BANCO DE DADOS DE CERTIFICAÇÕES =====
         const certificacoes = {

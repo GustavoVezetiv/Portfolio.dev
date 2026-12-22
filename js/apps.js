@@ -111,49 +111,6 @@ function renderSobre() {
         </div>`;
 }
 
-function renderDossie() {
-    const recs = window.RECOMENDACOES || [];
-    const corpo = !recs.length
-        ? `<div class="md:col-span-2 border border-dashed border-white/15 rounded-2xl p-8 text-center bg-white/[0.03]">
-               <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-2xl text-cyan-200">
-                   <i class="fas fa-scroll"></i>
-               </div>
-               <h3 class="font-montserrat text-xl font-bold text-white mb-2">Recomendações em preparação</h3>
-               <p class="text-white/55 max-w-xl mx-auto text-sm leading-relaxed">
-                   Este espaço vai reunir relatos de pessoas que trabalharam, estudaram ou construíram algo comigo.
-               </p>
-           </div>`
-        : recs.map(r => `
-            <article class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:border-cyan-400/30 transition-colors">
-                <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-400/10"></div>
-                <div class="relative flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-xl text-cyan-200 shrink-0">
-                        <i class="fas ${r.icon || 'fa-quote-left'}"></i>
-                    </div>
-                    <div>
-                        <p class="text-white/80 text-sm leading-relaxed mb-4">"${r.texto}"</p>
-                        <h3 class="font-montserrat text-white font-bold text-sm">${r.nome || 'Recomendação profissional'}</h3>
-                        <p class="text-white/45 text-xs mt-1">${r.contexto || 'Experiência compartilhada'}</p>
-                    </div>
-                </div>
-            </article>`).join('');
-
-    return `
-        <div class="pt-10 px-4 pb-24">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 border-b border-white/10 pb-4">
-                <div>
-                    <h2 class="font-montserrat text-4xl font-black text-white mb-1 tracking-tighter">DOSSIÊ</h2>
-                    <p class="text-white/50 text-xs font-inter tracking-widest uppercase">Recomendações • Bastidores • Confiança</p>
-                </div>
-                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 text-[10px] text-cyan-200 border border-cyan-400/20 uppercase tracking-widest">
-                    <i class="fas fa-dice-d20"></i>
-                    <span>Arquivo Vezetiv</span>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${corpo}</div>
-        </div>`;
-}
-
 function renderCurriculo() {
     const p = window.PERFIL || {};
     const mailto = `mailto:${p.email}?subject=Oportunidade%20de%20Trabalho&body=Ol%C3%A1%20Gustavo%2C%0A%0AGostaria%20de%20conversar%20sobre%20uma%20oportunidade...`;
@@ -261,7 +218,6 @@ const APPS = {
     certificados: { title: 'Certificados.app', render: renderCertificados, onMount: mountCertificados },
     projetos:     { title: 'Projetos.exe',     render: renderProjetos },
     curriculo:    { title: 'Curriculo.pdf',    render: renderCurriculo },
-    dossie:       { title: 'Dossie.log',       render: renderDossie },
     sobre:        { title: 'Bio.txt',          render: renderSobre },
     servicos:     { title: 'Servicos.app',     render: renderServicos },
     contato:      { title: 'Contato.app',      render: renderContato }

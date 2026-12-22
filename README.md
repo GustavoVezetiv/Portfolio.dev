@@ -18,7 +18,6 @@ A navegação não usa rolagem tradicional. O usuário interage com uma **dock**
 | 🏅 Certificados | Carrosséis arrastáveis de certificações por categoria (Dev, Segurança, Office) |
 | 💻 Projetos | Cards dos projetos desenvolvidos |
 | 📄 Currículo | Prévia e download do CV em PDF |
-| 📜 Dossiê | Recomendações e relatos profissionais |
 | 👤 Sobre Mim | Biografia, skills e hobbies |
 
 As redes sociais ficam no hero central, abaixo do nome.
@@ -44,6 +43,7 @@ As redes sociais ficam no hero central, abaixo do nome.
 ├── css/
 │   └── style.css     # Animações, dock, mesh-gradient, modais
 ├── js/
+│   ├── particulas.js # Rede de partículas do hero (efeito do Ecossistema)
 │   └── script.js     # (placeholder — JS atual está inline no index.html)
 ├── img/              # Favicons, logos e imagem Open Graph (og-image.png)
 ├── arc/              # Currículos em PDF + backup legado do dashboard
