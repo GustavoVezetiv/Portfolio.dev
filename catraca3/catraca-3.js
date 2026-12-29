@@ -25,7 +25,7 @@ let cena,peao,rover,vinil,noite=0,mexeu=0,ultimoToque=performance.now();
 export const coisas=[]; // tudo o que responde ao toque
 
 const roda=new Catraca($('#roda'),{palavras:ilhas.map(i=>i[0]),rotulos:ilhas.map(i=>i[2]),aoGirar:chegar,aoTocar:i=>{if(!i)roda.girar(1);else carta.focus({preventScroll:true});}});
-try{cena=new Cena($('#cena'),{fundo:ilhas[0][3],yaw:0,pitch:.66});}catch{$('#cena').hidden=true;}
+try{cena=new Cena($('#cena'),{fundo:ilhas[0][3],yaw:0,pitch:.66});}catch{$('#cena').hidden=true;const a=$('#aviso');a.querySelector('p').textContent='Este navegador não mostra o 3D. A catraca e os textos funcionam. Para ver tudo, abra em outro navegador.';a.querySelector('button').remove();a.hidden=false;}
 export {cena,roda};
 
 function chegar(i){
