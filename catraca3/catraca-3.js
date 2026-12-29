@@ -229,7 +229,7 @@ function erguer(dt){
 let antes=null,salto=-1,foco={x:0,y:0,zoom:60};const escuro=hex(marDaNoite);
 function area(){
  const r=$('#roda').getBoundingClientRect(),c=carta.getBoundingClientRect(),i=document.body.classList.contains('inicio');
- if(estreito.matches)return i?[0,120,cena.w,r.top]:[0,8,cena.w,innerHeight*.36];
+ if(estreito.matches)return i?[0,120,cena.w,r.top]:[0,8,cena.w,innerHeight*.34];
  return i?[0,40,cena.w,r.top+10]:[0,10,c.left,r.top];
 }
 function mover(t,dt){

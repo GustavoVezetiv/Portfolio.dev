@@ -81,14 +81,14 @@ export class Catraca{
   const larga=(e,vale=true)=>{
    if(!dedo||e&&e.pointerId!==dedo.id)return;const g=dedo;dedo=null;
    if(vale&&g.longe<9&&e?.type==='pointerup'){ // toque: em cima volta, embaixo avança, no meio abre
-    this.soltar(false);const b=el.getBoundingClientRect(),y=(e.clientY-b.top)/b.height;
-    if(y<.24)this.girar(-1,this.puxada);else if(y>.76)this.girar(1,this.puxada);else this.aoTocar?.(this.atual);return;
+    this.soltar(false);const b=el.getBoundingClientRect(),y=(e.clientY-b.top)/b.height,m=b.height<130?.34:.24;
+    if(y<m)this.girar(-1,this.puxada);else if(y>1-m)this.girar(1,this.puxada);else this.aoTocar?.(this.atual);return;
    }
    this.soltar(vale);
   };
   addEventListener('pointermove',e=>{
    if(dedo?.id!==e.pointerId)return;if(e.pointerType==='mouse'&&!(e.buttons&1))return larga(e);
-   dedo.longe=Math.max(dedo.longe,Math.abs(e.clientY-dedo.y));const dy=dedo.y-e.clientY;this.levar(Math.sign(dy)*Math.max(0,Math.abs(dy)-6)/(this.H*1.3));
+   dedo.longe=Math.max(dedo.longe,Math.abs(e.clientY-dedo.y));const dy=dedo.y-e.clientY;this.levar(Math.sign(dy)*Math.max(0,Math.abs(dy)-6)/Math.max(130,this.H*1.3));
   });
   addEventListener('pointerup',e=>larga(e));addEventListener('pointercancel',e=>larga(e));el.addEventListener('lostpointercapture',e=>larga(e));
   addEventListener('blur',()=>larga(null));document.addEventListener('visibilitychange',()=>{if(document.hidden)larga(null);});
